@@ -1,0 +1,36 @@
+Task: 8
+Gate: Phase 1
+Scenario: happy-path
+Status: blocked
+Evidence-Id: task-8-acp-happy-path
+Timestamp: 2026-02-18T15:55:33+08:00
+
+TASK=8
+SCENARIO=happy-path
+
+STEP=L1 STATUS=BLOCKED_MISSING_BINARY
+EXIT_CODE=127
+ASSERTION=L1_INIT_BLOCKED_CAPTURED
+COMMAND=timeout 20s happy acp opencode --verbose
+STDERR_START
+timeout: failed to run command ‘happy’: No such file or directory
+STDERR_END
+
+STEP=L2 STATUS=SKIP_BLOCKED
+EXIT_CODE=na
+ASSERTION=L2_PROMPT_SKIPPED_DEPENDENCY
+REASON=L1 blocked because happy binary is unavailable in PATH
+
+STEP=L3 STATUS=SKIP_BLOCKED
+EXIT_CODE=na
+ASSERTION=L3_OUTPUT_SKIPPED_DEPENDENCY
+REASON=L1 blocked because happy binary is unavailable in PATH
+
+STEP=L4 STATUS=SKIP_BLOCKED
+EXIT_CODE=na
+ASSERTION=L4_ABORT_SKIPPED_DEPENDENCY
+REASON=No ACP session process exists to abort after blocked startup
+
+REMEDIATION_1=which happy
+REMEDIATION_2=install or restore happy CLI into PATH
+REMEDIATION_3=re-run happy-path lifecycle suite

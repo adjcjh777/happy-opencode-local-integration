@@ -1,0 +1,15 @@
+Task 7 Evidence: PATH sanity and wrong-binary mapping
+Date: 2026-02-18
+
+Command:
+grep -n "PATH\|which opencode\|wrong binary" .integration/runbooks/baseline-preflight.md
+Output:
+.integration/runbooks/baseline-preflight.md:20:- `which happy` empty or non-zero: `happy` missing from `PATH`.
+.integration/runbooks/baseline-preflight.md:23:### 2) `opencode` binary, PATH sanity, and wrong-binary detection
+.integration/runbooks/baseline-preflight.md:26:which opencode && type -a opencode && opencode --version
+.integration/runbooks/baseline-preflight.md:29:- `which opencode` points to the intended OpenCode binary.
+.integration/runbooks/baseline-preflight.md:34:- `which opencode` points to unexpected location (for example old shim/symlink): treat as `PATH` drift / wrong binary.
+.integration/runbooks/baseline-preflight.md:35:- `type -a opencode` shows multiple candidates where first entry is not intended binary: fix `PATH` ordering before proceeding.
+.integration/runbooks/baseline-preflight.md:76:| `happy: command not found` | `happy` not installed or `PATH` broken | Install/fix `PATH`, rerun preflight |
+.integration/runbooks/baseline-preflight.md:77:| `opencode: command not found` | OpenCode missing from `PATH` | Install/fix `PATH`, rerun preflight |
+.integration/runbooks/baseline-preflight.md:78:| `which opencode` points to unexpected path | wrong binary / `PATH` drift | Correct `PATH`, ensure intended binary first |

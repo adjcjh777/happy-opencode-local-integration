@@ -1,0 +1,10 @@
+17:| SEV-2 | Plugin startup timeout or partial plugin initialization | Startup exceeds `plugin_load_timeout_ms` or leaves partial state | Execute rollback plus residue cleanup before retry |
+18:| SEV-3 | Feature gate drift from baseline | `disabled_hooks`, `tmux.enabled`, or timeout value differ from baseline | Run baseline rollback steps and re-check gate values |
+37:   - `experimental.plugin_load_timeout_ms`: `10000`
+43:Residue cleanup is required when startup fails mid-init, partial plugin writes are detected, or timeout-triggered abort happens.
+45:1. Replace any partial `.opencode/oh-my-opencode.jsonc` content with the baseline gate values above.
+47:3. Reset timeout-related gate value to baseline `10000` before any restart.
+48:4. Do not continue rollout until cleanup and verification both pass.
+52:Run verification in this exact order after rollback and cleanup:
+54:1. Gate-value verification: confirm `disabled_hooks`, `tmux.enabled`, and `plugin_load_timeout_ms` match baseline.
+69:- [ ] Simulate a plugin startup timeout and verify residue cleanup works deterministically.

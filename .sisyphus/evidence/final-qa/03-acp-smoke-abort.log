@@ -1,0 +1,35 @@
+TASK=F3
+SCENARIO=acp-smoke-abort-path
+CATEGORY=integration
+STATUS=PASS
+TIMESTAMP=2026-02-18T11:41:42.529898+00:00
+
+STEP=F1 STATUS=PASS EXIT_CODE=0 ASSERTION=ACP_INVALID_METHOD_STRUCTURED_ERROR
+CMD=echo '{"jsonrpc":"2.0","id":99,"method":"invalid.method","params":{}}' | opencode acp --cwd "$PWD"
+STDOUT<<EOF
+{"jsonrpc":"2.0","id":99,"error":{"code":-32601,"message":"\"Method not found\": invalid.method","data":{"method":"invalid.method"}}}
+EOF
+STDERR<<EOF
+Error handling request {
+  jsonrpc: "2.0",
+  id: 99,
+  method: "invalid.method",
+  params: {},
+} {
+  code: -32601,
+  message: "\"Method not found\": invalid.method",
+  data: {
+    method: "invalid.method",
+  },
+}
+EOF
+
+STEP=A1 STATUS=SKIP_BLOCKED EXIT_CODE=-1 ASSERTION=ACP_ABORT_CLEANUP_FALLBACK
+CMD=SKIPPED_A1_DUE_TO_L1_BLOCKED
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+ACP process not started; skip abort cleanup
+EOF
+

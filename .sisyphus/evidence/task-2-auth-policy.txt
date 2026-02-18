@@ -1,0 +1,24 @@
+Command: grep -n "Happy auth\|OpenCode auth\|provider auth" .integration/policy/auth-and-compliance.md
+18:1. **Happy auth** is the only authority for machine identity and session transport between local agents/services.
+19:2. **OpenCode auth** is the only authority for model runtime identity when invoking model backends.
+20:3. **provider auth** is the only authority for external provider account access (API key, OAuth token, service account).
+27:| Session transport identity | Happy auth | Validate local machine/session identity before transport | Using provider credentials to open local sessions |
+28:| Model/provider execution | OpenCode auth | Resolve provider routing and execute with OpenCode-managed runtime auth | Executing provider calls via Happy auth-only context |
+29:| Provider account access | provider auth | Use provider-issued key/token via approved env/secret channel | Copying provider token into Happy session payload |
+30:| Token lifecycle | provider auth + OpenCode auth | Rotate/revoke according to provider requirements and log control events | Persisting OAuth refresh token in plaintext logs |
+47:- forbidden: sending provider token material through Happy auth session metadata.
+52:- Each provider-bound request must record auth domain (`Happy auth`, `OpenCode auth`, `provider auth`) and request purpose.
+61:grep -n "Happy auth\|OpenCode auth\|provider auth" .integration/policy/auth-and-compliance.md
+
+Command: grep -n "disallowed\|forbidden\|ToS" .integration/policy/auth-and-compliance.md
+14:- Covers machine identity, session transport, model/provider execution, OAuth handling, and ToS-sensitive flows.
+21:4. Cross-domain token substitution is forbidden: a token issued for one auth domain cannot be reused in another.
+32:## Compliance Guardrails (OAuth and ToS-Sensitive Paths)
+37:- ToS-sensitive operations must follow documented provider policy and official SDK/API contracts.
+43:- disallowed: credential scraping, cookie replay, or intercepting browser OAuth artifacts for offline reuse.
+44:- disallowed: sharing one user OAuth token across multiple unrelated operators or machines.
+45:- forbidden: generating unofficial bypass adapters that emulate provider login to avoid OAuth consent.
+46:- forbidden: storing provider secrets in source-controlled files, plaintext notepads, or command history.
+47:- forbidden: sending provider token material through Happy auth session metadata.
+48:- forbidden: any flow that conflicts with provider ToS, acceptable-use, or anti-automation clauses.
+62:grep -n "disallowed\|forbidden\|ToS" .integration/policy/auth-and-compliance.md

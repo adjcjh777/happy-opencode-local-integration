@@ -1,0 +1,42 @@
+TASK=F3
+SCENARIO=tmux-optional-fallback
+CATEGORY=integration
+STATUS=PASS_NON_BLOCKING_FALLBACK
+TIMESTAMP=2026-02-18T11:41:49.777534+00:00
+
+STEP=T1 STATUS=PASS EXIT_CODE=0 ASSERTION=TMUX_CONTEXT_CHECK
+CMD=if [ -n "$TMUX" ]; then echo inside-tmux; else echo not-inside-tmux; fi
+STDOUT<<EOF
+not-inside-tmux
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=T2 STATUS=PASS EXIT_CODE=0 ASSERTION=PORT_FLAG_CONTEXT_CHECK
+CMD=opencode --help | grep -- '--port'
+STDOUT<<EOF
+      --port         port to listen on                                         [number] [default: 0]
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=T3 STATUS=BLOCKED_MISSING_BINARY EXIT_CODE=1 ASSERTION=HAPPY_SERVER_PORT_HELP_CHECK
+CMD=happy acp opencode --help | grep -E 'server|port'
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+bash: line 1: happy: command not found
+EOF
+
+STEP=T4 STATUS=PASS EXIT_CODE=0 ASSERTION=FALLBACK_TO_BASELINE_PATH
+CMD=non-tmux fallback policy from harness
+STDOUT<<EOF
+tmux optional path treated as non-blocking; fallback retained
+EOF
+STDERR<<EOF
+
+EOF
+

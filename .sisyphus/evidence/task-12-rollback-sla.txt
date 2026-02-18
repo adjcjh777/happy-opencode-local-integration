@@ -1,0 +1,32 @@
+Task: 12
+Gate: Phase 2
+Scenario: Rollback automation includes SLA <= 15 minutes and mandatory verification sequence
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "15 minutes\|SLA\|verification" .integration/runbooks/rollback-automation.md
+
+Output:
+1:# Rollback Automation (Baseline Recovery <= 15 minutes)
+6:- Objective: deterministic rollback to baseline profile with mandatory verification.
+7:- SLA target: complete rollback and verification within `15 minutes`.
+13:| `auth` | repeated `401`/`403` after one retry | `MODE_AUTH_SAFE` | baseline restored + verification pass |
+37:SLA_SECONDS=900
+40:printf "ROLLBACK_ID=%s\nSLA_SECONDS=%s\nSTART=%s\n" "$ROLLBACK_ID" "$SLA_SECONDS" "$(date -Iseconds)" >> "$ROLLBACK_LOG"
+95:- `happy` probe may be blocked in current environment; if missing, keep status as blocked and continue baseline verification.
+97:### Phase R4 - Mandatory post-rollback verification (target: <= 4 minutes)
+99:All verification commands below are mandatory and ordered.
+109:verification criteria:
+117:If any verification criterion fails, rollback status is `failed` and incident remains open.
+119:## SLA Checkpoint and Escalation
+125:if [ "$ELAPSED" -gt "$SLA_SECONDS" ]; then
+126:  printf "SLA_STATUS=breach\n" >> "$ROLLBACK_LOG"
+129:printf "SLA_STATUS=met\n" >> "$ROLLBACK_LOG"
+132:SLA policy:
+134:- `SLA met`: rollback + verification completed in `<= 15 minutes`.
+135:- `SLA breach`: elapsed time exceeds `15 minutes`; escalate as SEV-1 operational risk.
+144:SLA_RESULT=met|breach
+147:Only `ROLLBACK_RESULT=success`, `VERIFICATION_RESULT=pass`, and `SLA_RESULT=met` allow incident closure.
+
+Assertion:
+- Explicit SLA checkpoint is bounded to `<= 15 minutes` (`SLA_SECONDS=900`).
+- Post-rollback verification is mandatory and positioned after rollback command phases.

@@ -1,0 +1,39 @@
+TASK=F3
+SCENARIO=go-no-go-structure-checks
+CATEGORY=reporting
+STATUS=PASS
+TIMESTAMP=2026-02-18T11:41:56.102218+00:00
+
+STEP=G1 STATUS=PASS EXIT_CODE=0 ASSERTION=GO_NO_GO_REQUIRED_HEADINGS
+CMD=grep -n '^## Evidence Basis\|^## Criteria\|^## Decisions Needed\|^## Recommendation' .integration/reports/go-no-go.md
+STDOUT<<EOF
+3:## Evidence Basis
+9:## Criteria
+35:## Decisions Needed
+41:## Recommendation
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=G2 STATUS=PASS EXIT_CODE=0 ASSERTION=DECISION_NEEDED_LINES_PRESENT
+CMD=grep -n 'DECISION NEEDED' .integration/reports/go-no-go.md
+STDOUT<<EOF
+37:- DECISION NEEDED: Runtime owner must decide when and how `happy` binary availability is restored in rollout environments, because baseline ACP gate is currently blocked.
+38:- DECISION NEEDED: Platform owner must decide MCP server baseline (minimum required servers and config path), because plugin visibility checks remain deferred with `No MCP servers configured`.
+39:- DECISION NEEDED: Repo/bootstrap owner must decide whether root `opencode.json` is required as a hard precondition for rollback verification, because one rollback probe is blocked by missing root config file.
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=G3 STATUS=PASS EXIT_CODE=0 ASSERTION=RECOMMENDATION_LINES_PRESENT
+CMD=grep -n 'Recommendation:' .integration/reports/go-no-go.md
+STDOUT<<EOF
+45:- Recommendation: proceed with guardrails.
+54:- Recommendation: defer.
+EOF
+STDERR<<EOF
+
+EOF
+

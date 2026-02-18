@@ -1,0 +1,21 @@
+Task 7 Evidence: Baseline preflight runbook coverage
+Date: 2026-02-18
+
+Command:
+grep -n "happy acp opencode --verbose" .integration/runbooks/baseline-preflight.md
+Output:
+.integration/runbooks/baseline-preflight.md:53:## Startup Sequence (`happy acp opencode --verbose`)
+.integration/runbooks/baseline-preflight.md:57:happy acp opencode --verbose
+.integration/runbooks/baseline-preflight.md:81:| non-zero exit code from `happy acp opencode --verbose` | baseline startup failed | Capture stderr/verbose logs, resolve root cause before continuing |
+
+Command:
+grep -n "Expected\|Failure" .integration/runbooks/baseline-preflight.md
+Output:
+.integration/runbooks/baseline-preflight.md:15:Expected:
+.integration/runbooks/baseline-preflight.md:19:Failure:
+.integration/runbooks/baseline-preflight.md:28:Expected:
+.integration/runbooks/baseline-preflight.md:33:Failure:
+.integration/runbooks/baseline-preflight.md:44:Expected:
+.integration/runbooks/baseline-preflight.md:48:Failure:
+.integration/runbooks/baseline-preflight.md:60:Expected status checkpoints:
+.integration/runbooks/baseline-preflight.md:67:Failure checkpoints (fail fast):

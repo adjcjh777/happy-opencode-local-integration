@@ -1,0 +1,5 @@
+12:## Trigger Severity Table
+14:| Severity | Trigger | Signal | Required Action |
+29:### 2) Rollback Steps
+50:## Verification
+71:- [ ] Capture evidence artifacts for Trigger, Rollback Steps, and Verification sections.

@@ -1,0 +1,5 @@
+$ grep -n "\$schema" .integration/profiles/opencode.baseline.jsonc
+2:  "$schema": "https://opencode.ai/config.json",
+
+$ grep -n "oh-my-opencode" .integration/profiles/opencode.baseline.jsonc
+(no output; expected no match)

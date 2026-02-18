@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-02-18T11:41:35.614336+00:00",
+  "scenarios": {
+    "baseline-preflight": "BLOCKED_MISSING_BINARY",
+    "acp-smoke-happy-path": "BLOCKED_MISSING_BINARY",
+    "acp-smoke-abort-path": "PASS",
+    "plugin-core-checks": "PASS_WITH_DEFERRED",
+    "drift-env-override-checks": "PASS",
+    "tmux-optional-fallback": "PASS_NON_BLOCKING_FALLBACK",
+    "rollback-verification-checkpoints": "BLOCKED_MISSING_ROOT_OPENCODE_JSON",
+    "go-no-go-structure-checks": "PASS"
+  },
+  "edge_cases": {
+    "missing_happy": true,
+    "no_mcp_servers_configured": true,
+    "missing_root_opencode_json_probe": true
+  },
+  "counts": {
+    "scenario_pass_count": 5,
+    "scenario_total": 8,
+    "integration_pass_count": 4,
+    "integration_total": 7,
+    "edge_tested": 3,
+    "edge_total": 3,
+    "verdict": "NO_GO_BLOCKED"
+  }
+}

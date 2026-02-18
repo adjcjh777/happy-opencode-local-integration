@@ -1,0 +1,12 @@
+3:This document defines deterministic version pins for `happy-coder`, `opencode-ai`, and `oh-my-opencode` local integration.
+9:| happy-coder | exact | 0.13.2 | CLI runtime | Primary orchestrator binary; runtime probe currently blocked (missing `happy`, see DRIFT-001) |
+10:| opencode-ai | exact | 1.2.5 | MCP/agent runtime | Must match protocol behavior in this matrix |
+11:| oh-my-opencode | exact | 0.9.3 | workflow layer | Provides orchestrated task pipeline |
+12:| Node.js | exact | 22.22.0 | local runtime | Required by wrapper scripts |
+13:| npm | exact | 10.9.4 | package manager | Used only for deterministic install |
+21:## upgrade window and rollback policy
+23:- upgrade window: one scheduled monthly window, second Tuesday, 09:00-12:00 UTC.
+25:- rollback target: keep one known-good previous matrix snapshot for immediate restoration.
+26:- rollback SLA: restore previous pinned set within <= 15 minutes after failed smoke checks.
+33:4. If any gate fails, execute rollback to previous known-good matrix.
+41:| DRIFT-001 | `happy` binary missing in rollout probes | blocked | Keep rollout blocked until `happy` is installed and probes are re-run. |

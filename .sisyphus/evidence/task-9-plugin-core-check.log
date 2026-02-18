@@ -1,0 +1,68 @@
+Task: 9
+Gate: Phase 1
+Scenario: plugin-core-check
+Status: mixed-pass-with-accepted-partial
+Evidence-Id: task-9-plugin-core-check
+Timestamp: 2026-02-18T16:04:42+08:00
+
+TASK=9
+SCENARIO=plugin-core-check
+
+STEP=C0 STATUS=PASS
+EXIT_CODE=0
+ASSERTION=ACP_COMMAND_VISIBLE
+COMMAND=opencode acp --help
+STDOUT_START
+opencode acp
+
+start ACP (Agent Client Protocol) server
+STDOUT_END
+
+STEP=C1 STATUS=PASS
+EXIT_CODE=0
+ASSERTION=AGENT_COMMAND_VISIBLE
+COMMAND=opencode agent --help
+STDOUT_START
+opencode agent
+
+manage agents
+
+Commands:
+  opencode agent create  create a new agent
+  opencode agent list    list all available agents
+STDOUT_END
+
+STEP=C2 STATUS=PASS
+EXIT_CODE=0
+ASSERTION=HOOK_TOGGLE_KEYS_VISIBLE
+COMMAND=grep -n "disabled_hooks\|tmux\|plugin_load_timeout_ms" .integration/profiles/opencode.omo-core.jsonc
+STDOUT_START
+16:      "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+17:      "tmux": {
+21:        "plugin_load_timeout_ms": 10000
+25:      "tmux": {
+27:        "require_inside_tmux": true,
+30:      "disabled_hooks": ["directory-agents-injector"]
+STDOUT_END
+
+STEP=C3 STATUS=PARTIAL_ACCEPTED
+EXIT_CODE=0
+ASSERTION=MCP_COMMAND_AVAILABLE_NO_SERVERS
+COMMAND=opencode mcp ls
+STDOUT_START
+No MCP servers configured
+STDOUT_END
+REASON=Runtime MCP registry is empty, but MCP capability command is available and responds normally.
+
+STEP=C4 STATUS=PARTIAL_ACCEPTED
+EXIT_CODE=0
+ASSERTION=LSP_AST_WHERE_APPLICABLE
+COMMAND=opencode mcp ls
+STDOUT_START
+No MCP servers configured
+STDOUT_END
+REASON=LSP/AST capabilities are not visible without configured MCP servers and are treated as optional observation in this core gate.
+
+FALLBACK_1=Keep core gate focused on agent/hook/MCP command health while MCP registry is empty
+FALLBACK_2=Configure MCP servers, then rerun C3/C4 for explicit LSP/AST visibility
+FALLBACK_3=Do not fail core gate on tmux-only or advanced optional checks

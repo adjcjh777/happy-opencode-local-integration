@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Core-safe OpenCode defaults for plugin-enabled MVP checks.
+  "model": "openai/gpt-4.1-mini",
+  "small": "openai/gpt-4.1-mini",
+  "formatter": false,
+  "lsp": false,
+
+  // OpenCode expects the singular `plugin` key.
+  "plugin": ["oh-my-opencode"],
+
+  // OMO gate template to mirror into `.opencode/oh-my-opencode.jsonc`.
+  "omo_feature_gates": {
+    "core_safe_defaults": {
+      "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+      "tmux": {
+        "enabled": false
+      },
+      "experimental": {
+        "plugin_load_timeout_ms": 10000
+      }
+    },
+    "optional_post_mvp_advanced": {
+      "tmux": {
+        "enabled": false,
+        "require_inside_tmux": true,
+        "require_opencode_port": true
+      },
+      "disabled_hooks": ["directory-agents-injector"]
+    }
+  }
+}

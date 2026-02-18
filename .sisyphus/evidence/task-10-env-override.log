@@ -1,0 +1,23 @@
+Task: 10
+Gate: Go/No-Go
+Scenario: Env override and provider drift detection path presence
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "OPENCODE_CONFIG_CONTENT\|env override\|provider" .integration/harness/config-drift.md
+
+Output:
+13:- Precedence env keys: `OPENCODE_CONFIG`, `OPENCODE_CONFIG_DIR`, `OPENCODE_CONFIG_CONTENT`, `OPENCODE_DISABLE_DEFAULT_PLUGINS`.
+33:- run `opencode models` and capture exit code + provider routing signals
+61:2. If `OPENCODE_CONFIG_CONTENT` is set, mark `env override` immediately (highest priority drift signal).
+62:3. If `OPENCODE_CONFIG`, `OPENCODE_CONFIG_DIR`, or `OPENCODE_DISABLE_DEFAULT_PLUGINS` is set unexpectedly, mark `env override`.
+63:4. Check provider env key presence drift:
+64:- unexpected provider key removal can break `opencode models`/runtime auth
+65:- unexpected provider key addition can route behavior through unintended provider path
+73:| `env_override_drift` | `OPENCODE_CONFIG_CONTENT` or other precedence env key set unexpectedly | High | `unset` override env vars, restart shell/session, rerun snapshots |
+74:| `provider_env_drift` | Provider env presence differs from expected baseline | High | Restore approved provider env set via secret manager, rerun `opencode models` |
+83:- No active `env override` remains in precedence env keys.
+90:- `task-10-env-override.log`: env override detected (`OPENCODE_CONFIG_CONTENT` path), remediated, and behavior restored.
+
+Assertion:
+- OPENCODE_CONFIG_CONTENT env override path is explicitly documented.
+- Provider env drift detection and remediation are explicitly documented.

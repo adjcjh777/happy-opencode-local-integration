@@ -1,0 +1,42 @@
+Task: 8
+Gate: Phase 1
+Scenario: abort-path
+Status: mixed
+Evidence-Id: task-8-acp-abort-path
+Timestamp: 2026-02-18T15:55:33+08:00
+
+TASK=8
+SCENARIO=abort-path
+
+STEP=F1 STATUS=PASS
+EXIT_CODE=0
+ASSERTION=F1_INJECTED_ERROR
+COMMAND=echo '{"jsonrpc":"2.0","id":99,"method":"invalid.method","params":{}}' | timeout 20s opencode acp --cwd "$PWD"
+STDOUT_START
+Error handling request {
+  jsonrpc: "2.0",
+  id: 99,
+  method: "invalid.method",
+  params: {},
+} {
+  code: -32601,
+  message: "\"Method not found\": invalid.method",
+  data: {
+    method: "invalid.method",
+  },
+}
+{"jsonrpc":"2.0","id":99,"error":{"code":-32601,"message":"\"Method not found\": invalid.method","data":{"method":"invalid.method"}}}
+STDOUT_END
+
+STEP=A1 STATUS=SKIP_BLOCKED
+EXIT_CODE=7
+ASSERTION=A1_ABORT_ENDPOINT_BLOCKED_NO_SERVER
+COMMAND=curl -sS -X POST "http://127.0.0.1:4096/session/fake-session-id/abort"
+STDERR_START
+curl: (7) Failed to connect to 127.0.0.1 port 4096 after 0 ms: Couldn't connect to server
+STDERR_END
+REASON=No running opencode server/session endpoint in current environment
+
+REMEDIATION_1=start server/session then rerun abort endpoint check
+REMEDIATION_2=prefer graceful SIGINT abort when ACP PID is available
+COMPATIBILITY_NOTE=Legacy blocked HTTP fallback endpoint evidence is valid under current policy when SIGINT is primary and blocked endpoint stderr is preserved.

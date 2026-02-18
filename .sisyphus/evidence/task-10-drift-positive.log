@@ -1,0 +1,27 @@
+Task: 10
+Gate: Phase 2
+Scenario: Controlled drift detection workflow presence
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "snapshot\|drift\|remediation" .integration/harness/config-drift.md
+
+Output:
+6:- Goal: detect both controlled drift and env-induced drift using effective behavior, not only file diffs.
+18:For each rollout wave, take a snapshot before and after execution.
+22:| Wave 0 (Phase 0 baseline) | `snapshot:wave0:pre`, `snapshot:wave0:post` | Config checksums, precedence env fingerprint, `opencode models` result, `happy acp opencode --verbose` startup outcome |
+23:| Wave 1 (Phase 1 gated plugin core) | `snapshot:wave1:pre`, `snapshot:wave1:post` | Same as Wave 0 plus gate values (`disabled_hooks`, `tmux.enabled`, `experimental.plugin_load_timeout_ms`) |
+24:| Wave 2 (Phase 2 optional advanced) | `snapshot:wave2:pre`, `snapshot:wave2:post` | Same as Wave 1 plus optional gate deltas and rollback marker |
+25:| Wave 3 (Go/No-Go) | `snapshot:go-no-go:pre`, `snapshot:go-no-go:post` | Final effective behavior signature and decision-ready drift summary |
+42:5. Record drift classification and remediation action in evidence logs.
+46:Use a deterministic, reversible drift to prove the harness can detect drift.
+53:4. Expect drift classification to move from `none` to `gate_drift`.
+54:5. Apply remediation and verify classification returns to `none`.
+70:| drift class | Detection signal | Risk | remediation |
+72:| `gate_drift` | Gate fields differ from rollout target (`disabled_hooks`, `tmux.enabled`, timeout) | Medium | Restore profile from `.integration/profiles/opencode.omo-core.jsonc`, rerun probes |
+75:| `effective_behavior_drift` | Probe outputs differ without approved config change | High | Block rollout, execute rollback runbook, capture root-cause note |
+82:- `snapshot` comparison returns no unexplained `drift`.
+85:- Evidence files include `drift` class and `remediation` outcome.
+
+Assertion:
+- Workflow defines snapshot points for each rollout wave.
+- Workflow defines drift classification and remediation checks.

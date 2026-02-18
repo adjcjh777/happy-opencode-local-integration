@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Deterministic provider/model defaults for baseline ACP checks.
+  "model": "openai/gpt-4.1-mini",
+  "small": "openai/gpt-4.1-mini",
+
+  // Keep baseline behavior minimal and reproducible.
+  "formatter": false,
+  "lsp": false
+}

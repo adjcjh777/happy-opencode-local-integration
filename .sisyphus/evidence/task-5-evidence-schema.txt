@@ -1,0 +1,52 @@
+Task: 5
+Topic: Evidence and observability schema
+Schema-Version: 1
+
+Deterministic-Naming-Format: task-{N}-{scenario-slug}.ext
+Deterministic-Naming-Regex: ^task-[0-9]+-[a-z0-9]+(?:-[a-z0-9]+)*\.(txt|md|log|json)$
+Gate-Scenario-Regex: ^task-[0-9]+-(phase-0|phase-1|phase-2|go-no-go)-(happy-path|failure-path)\.(txt|md|log|json)$
+
+Required-Gates: Phase 0, Phase 1, Phase 2, Go/No-Go
+Required-Scenarios-Per-Gate: happy path, failure path
+
+Required-Fields:
+- Task: <number>
+- Gate: Phase 0|Phase 1|Phase 2|Go/No-Go
+- Scenario: happy-path|failure-path
+- Status: pass|fail
+- Evidence-Id: task-{N}-{scenario-slug}
+
+Machine-Check-Notes:
+- Validate naming with regex before review.
+- Reject any artifact that omits failure-path evidence.
+- Reject any artifact missing one of the required fields.
+
+Verification-Commands:
+$ grep -n "task-{N}-{scenario-slug}" .integration/evidence/README.md
+7:- Canonical filename format: `task-{N}-{scenario-slug}.ext`
+40:- `Evidence-Id: task-{N}-{scenario-slug}`
+
+$ grep -n "happy path\|failure" .integration/evidence/checklist.md
+8:- Every gate must include both happy path and failure path evidence.
+13:- [ ] happy path command evidence recorded
+14:- [ ] happy path observability evidence recorded
+15:- [ ] happy path decision evidence recorded
+16:- [ ] failure path command evidence recorded
+17:- [ ] failure path observability evidence recorded
+18:- [ ] failure path decision evidence recorded
+23:- [ ] happy path command evidence recorded
+24:- [ ] happy path observability evidence recorded
+25:- [ ] happy path decision evidence recorded
+26:- [ ] failure path command evidence recorded
+27:- [ ] failure path observability evidence recorded
+28:- [ ] failure path decision evidence recorded
+33:- [ ] happy path command evidence recorded
+34:- [ ] happy path observability evidence recorded
+35:- [ ] happy path decision evidence recorded
+36:- [ ] failure path command evidence recorded
+37:- [ ] failure path observability evidence recorded
+38:- [ ] failure path decision evidence recorded
+43:- [ ] happy path release-readiness evidence recorded
+44:- [ ] happy path observability evidence recorded
+45:- [ ] failure path rollback-readiness evidence recorded
+46:- [ ] failure path observability evidence recorded

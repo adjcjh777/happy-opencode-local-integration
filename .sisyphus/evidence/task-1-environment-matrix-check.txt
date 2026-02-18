@@ -1,0 +1,6 @@
+17:| ACP transport | Yes | Local-only `ACP` endpoint, no remote relay |
+18:| CLI bind port | Yes | Fixed `--port 13127`, no dynamic port selection in shared scripts |
+19:| tmux | Optional advanced prerequisite | Required only for multi-agent parallel orchestration |
+25:- Keep `ACP` local, avoid cross-host transport during rollout to reduce variability.
+26:- Keep `--port` pinned in all command examples and helper scripts to avoid accidental conflicts.
+27:- Enable `tmux` only in advanced sessions where parallel worker isolation is needed.

@@ -1,0 +1,121 @@
+Task: 13
+Scenario: controlled-failed-gate-rollback
+Started: 2026-02-18T16:24:11+08:00
+
+[Failure Injection]
+ONE_CHANGE=OPENCODE_CONFIG_CONTENT_invalid_json
+
+=== FAILED_GATE_INJECT_CONFIG_OVERRIDE ===
+COMMAND: bash -lc OPENCODE_CONFIG_CONTENT='{"model":' opencode models
+[91m[1mError: [0mUnexpected error, check log file at /root/.local/share/opencode/log/2026-02-18T082412.log for more details
+JSON Parse error: Unexpected EOF
+
+EXIT_CODE: 1
+
+[Triage Routing]
+CLASS=config RESULT=rollback TERMINAL_BRANCH=T-ROLLBACK-VERIFY
+
+[Rollback Action]
+ONE_CHANGE=clear_precedence_env_overrides
+
+=== ROLLBACK_CLEAR_ENV_OVERRIDES ===
+COMMAND: bash -lc unset OPENCODE_CONFIG OPENCODE_CONFIG_DIR OPENCODE_CONFIG_CONTENT OPENCODE_DISABLE_DEFAULT_PLUGINS; echo rollback-env-cleared
+rollback-env-cleared
+EXIT_CODE: 0
+
+[Post-Rollback Verification]
+
+=== VERIFY_R3_HAPPY_PROBE ===
+COMMAND: bash -lc which happy && happy --version
+EXIT_CODE: 1
+
+=== VERIFY_R3_OPENCODE_PROBE ===
+COMMAND: bash -lc which opencode && opencode --version
+/root/.nvm/versions/node/v22.22.0/bin/opencode
+1.2.5
+EXIT_CODE: 0
+
+=== VERIFY_R4_PLUGIN_FREE_ROOT_CONFIG ===
+COMMAND: bash -lc grep -n 'oh-my-opencode' opencode.json
+grep: opencode.json: No such file or directory
+EXIT_CODE: 2
+
+=== VERIFY_R4_GATE_KEYS ===
+COMMAND: bash -lc grep -n 'disabled_hooks\|tmux\|plugin_load_timeout_ms' .integration/profiles/opencode.omo-core.jsonc
+16:      "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+17:      "tmux": {
+21:        "plugin_load_timeout_ms": 10000
+25:      "tmux": {
+27:        "require_inside_tmux": true,
+30:      "disabled_hooks": ["directory-agents-injector"]
+EXIT_CODE: 0
+
+=== VERIFY_R4_MODELS ===
+COMMAND: bash -lc opencode models
+opencode/big-pickle
+opencode/glm-5-free
+opencode/gpt-5-nano
+opencode/kimi-k2.5-free
+opencode/minimax-m2.5-free
+github-copilot/claude-haiku-4.5
+github-copilot/claude-opus-4.5
+github-copilot/claude-opus-4.6
+github-copilot/claude-opus-41
+github-copilot/claude-sonnet-4
+github-copilot/claude-sonnet-4.5
+github-copilot/claude-sonnet-4.6
+github-copilot/gemini-2.5-pro
+github-copilot/gemini-3-flash-preview
+github-copilot/gemini-3-pro-preview
+github-copilot/gpt-4.1
+github-copilot/gpt-4o
+github-copilot/gpt-5
+github-copilot/gpt-5-mini
+github-copilot/gpt-5.1
+github-copilot/gpt-5.1-codex
+github-copilot/gpt-5.1-codex-max
+github-copilot/gpt-5.1-codex-mini
+github-copilot/gpt-5.2
+github-copilot/gpt-5.2-codex
+github-copilot/grok-code-fast-1
+RCode_ClaudeCode/claude-haiku-4-5
+RCode_ClaudeCode/claude-opus-4-5
+RCode_ClaudeCode/claude-opus-4-6
+RCode_ClaudeCode/claude-sonnet-4-5
+RCode_Google/gemini-3-flash-preview
+RCode_Google/gemini-3-pro-preview
+RCode_OpenAI/gpt-5.1-codex-max
+RCode_OpenAI/gpt-5.2
+RCode_OpenAI/gpt-5.2-codex
+RCode_OpenAI/gpt-5.3-codex
+EXIT_CODE: 0
+
+=== VERIFY_R4_MCP_LIST ===
+COMMAND: bash -lc opencode mcp ls
+[0m[90m┌[39m  MCP Servers
+
+[90m│[39m
+[33m▲[39m  No MCP servers configured
+[90m│[39m
+[90m└[39m  Add servers with: opencode mcp add
+
+EXIT_CODE: 0
+
+=== VERIFY_R4_ACP_INVALID_METHOD ===
+COMMAND: bash -lc echo '{"jsonrpc":"2.0","id":99,"method":"invalid.method","params":{}}' | opencode acp --cwd '/mnt/d/WSL/happy-opencode-research/happy-opencode-local-integration'
+Error handling request {
+  jsonrpc: "2.0",
+  id: 99,
+  method: "invalid.method",
+  params: {},
+} {
+  code: -32601,
+  message: "\"Method not found\": invalid.method",
+  data: {
+    method: "invalid.method",
+  },
+}
+{"jsonrpc":"2.0","id":99,"error":{"code":-32601,"message":"\"Method not found\": invalid.method","data":{"method":"invalid.method"}}}
+EXIT_CODE: 0
+
+Completed: 2026-02-18T16:24:20+08:00

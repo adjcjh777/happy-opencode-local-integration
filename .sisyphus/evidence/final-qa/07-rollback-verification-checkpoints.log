@@ -1,0 +1,110 @@
+TASK=F3
+SCENARIO=rollback-verification-checkpoints
+CATEGORY=integration
+STATUS=BLOCKED_MISSING_ROOT_OPENCODE_JSON
+TIMESTAMP=2026-02-18T11:41:56.057546+00:00
+
+STEP=R0 STATUS=BLOCKED_MISSING_ROOT_OPENCODE_JSON EXIT_CODE=1 ASSERTION=ROOT_OPENCODE_JSON_PRESENCE_PROBE
+CMD=test -f opencode.json
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=R1 STATUS=BLOCKED_MISSING_ROOT_OPENCODE_JSON EXIT_CODE=2 ASSERTION=ROOT_PLUGIN_FREE_GREP_PROBE
+CMD=grep -n 'oh-my-opencode' opencode.json
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+grep: opencode.json: No such file or directory
+EOF
+
+STEP=R2 STATUS=BLOCKED_MISSING_GATE_FILE EXIT_CODE=2 ASSERTION=GATE_DEFAULT_KEYS_PRESENT
+CMD=grep -n 'disabled_hooks\|tmux\|plugin_load_timeout_ms' .opencode/oh-my-opencode.jsonc
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+grep: .opencode/oh-my-opencode.jsonc: No such file or directory
+EOF
+
+STEP=R3 STATUS=PASS EXIT_CODE=0 ASSERTION=OPENCODE_MODELS_POST_ROLLBACK
+CMD=opencode models
+STDOUT<<EOF
+opencode/big-pickle
+opencode/glm-5-free
+opencode/gpt-5-nano
+opencode/kimi-k2.5-free
+opencode/minimax-m2.5-free
+github-copilot/claude-haiku-4.5
+github-copilot/claude-opus-4.5
+github-copilot/claude-opus-4.6
+github-copilot/claude-opus-41
+github-copilot/claude-sonnet-4
+github-copilot/claude-sonnet-4.5
+github-copilot/claude-sonnet-4.6
+github-copilot/gemini-2.5-pro
+github-copilot/gemini-3-flash-preview
+github-copilot/gemini-3-pro-preview
+github-copilot/gpt-4.1
+github-copilot/gpt-4o
+github-copilot/gpt-5
+github-copilot/gpt-5-mini
+github-copilot/gpt-5.1
+github-copilot/gpt-5.1-codex
+github-copilot/gpt-5.1-codex-max
+github-copilot/gpt-5.1-codex-mini
+github-copilot/gpt-5.2
+github-copilot/gpt-5.2-codex
+github-copilot/grok-code-fast-1
+RCode_ClaudeCode/claude-haiku-4-5
+RCode_ClaudeCode/claude-opus-4-5
+RCode_ClaudeCode/claude-opus-4-6
+RCode_ClaudeCode/claude-sonnet-4-5
+RCode_Google/gemini-3-flash-preview
+RCode_Google/gemini-3-pro-preview
+RCode_OpenAI/gpt-5.1-codex-max
+RCode_OpenAI/gpt-5.2
+RCode_OpenAI/gpt-5.2-codex
+RCode_OpenAI/gpt-5.3-codex
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=R4 STATUS=PASS_WITH_PARTIAL EXIT_CODE=0 ASSERTION=MCP_VISIBILITY_POST_ROLLBACK
+CMD=opencode mcp ls
+STDOUT<<EOF
+┌  MCP Servers
+│
+▲  No MCP servers configured
+│
+└  Add servers with: opencode mcp add
+EOF
+STDERR<<EOF
+[0m
+EOF
+
+STEP=R5 STATUS=PASS EXIT_CODE=0 ASSERTION=ACP_INVALID_METHOD_STRUCTURED_ERROR
+CMD=echo '{"jsonrpc":"2.0","id":99,"method":"invalid.method","params":{}}' | opencode acp --cwd "$PWD"
+STDOUT<<EOF
+{"jsonrpc":"2.0","id":99,"error":{"code":-32601,"message":"\"Method not found\": invalid.method","data":{"method":"invalid.method"}}}
+EOF
+STDERR<<EOF
+Error handling request {
+  jsonrpc: "2.0",
+  id: 99,
+  method: "invalid.method",
+  params: {},
+} {
+  code: -32601,
+  message: "\"Method not found\": invalid.method",
+  data: {
+    method: "invalid.method",
+  },
+}
+EOF
+

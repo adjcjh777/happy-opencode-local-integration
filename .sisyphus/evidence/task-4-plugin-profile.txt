@@ -1,0 +1,12 @@
+$ grep -n "oh-my-opencode" .integration/profiles/opencode.omo-core.jsonc
+11:  "plugin": ["oh-my-opencode"],
+13:  // OMO gate template to mirror into `.opencode/oh-my-opencode.jsonc`.
+
+$ grep -n "disabled_hooks\|tmux\|plugin_load_timeout_ms" .integration/profiles/opencode.omo-core.jsonc
+16:      "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+17:      "tmux": {
+21:        "plugin_load_timeout_ms": 10000
+25:      "tmux": {
+27:        "require_inside_tmux": true,
+30:      "disabled_hooks": ["directory-agents-injector"]
+

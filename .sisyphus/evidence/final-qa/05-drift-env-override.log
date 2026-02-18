@@ -1,0 +1,91 @@
+TASK=F3
+SCENARIO=drift-env-override-checks
+CATEGORY=integration
+STATUS=PASS
+TIMESTAMP=2026-02-18T11:41:48.949365+00:00
+
+STEP=D1 STATUS=PASS EXIT_CODE=0 ASSERTION=ENV_PRECEDENCE_MARKERS_CAPTURED
+CMD=python3 - <<'PY2'
+import os
+keys=['OPENCODE_CONFIG','OPENCODE_CONFIG_DIR','OPENCODE_CONFIG_CONTENT','OPENCODE_DISABLE_DEFAULT_PLUGINS']
+for k in keys:
+    print(f'{k}=<present>' if k in os.environ else f'{k}=<absent>')
+PY2
+STDOUT<<EOF
+OPENCODE_CONFIG=<absent>
+OPENCODE_CONFIG_DIR=<absent>
+OPENCODE_CONFIG_CONTENT=<absent>
+OPENCODE_DISABLE_DEFAULT_PLUGINS=<absent>
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=D2 STATUS=PASS EXIT_CODE=1 ASSERTION=ENV_OVERRIDE_DETECTED_WITH_INVALID_CONFIG_CONTENT
+CMD=opencode models
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+[91m[1mError: [0mUnexpected error, check log file at /root/.local/share/opencode/log/2026-02-18T114144.log for more details
+
+JSON Parse error: Unexpected EOF
+EOF
+
+STEP=D3 STATUS=PASS EXIT_CODE=0 ASSERTION=ENV_OVERRIDE_CLEARED_AND_MODELS_REPROBE
+CMD=opencode models
+STDOUT<<EOF
+opencode/big-pickle
+opencode/glm-5-free
+opencode/gpt-5-nano
+opencode/kimi-k2.5-free
+opencode/minimax-m2.5-free
+github-copilot/claude-haiku-4.5
+github-copilot/claude-opus-4.5
+github-copilot/claude-opus-4.6
+github-copilot/claude-opus-41
+github-copilot/claude-sonnet-4
+github-copilot/claude-sonnet-4.5
+github-copilot/claude-sonnet-4.6
+github-copilot/gemini-2.5-pro
+github-copilot/gemini-3-flash-preview
+github-copilot/gemini-3-pro-preview
+github-copilot/gpt-4.1
+github-copilot/gpt-4o
+github-copilot/gpt-5
+github-copilot/gpt-5-mini
+github-copilot/gpt-5.1
+github-copilot/gpt-5.1-codex
+github-copilot/gpt-5.1-codex-max
+github-copilot/gpt-5.1-codex-mini
+github-copilot/gpt-5.2
+github-copilot/gpt-5.2-codex
+github-copilot/grok-code-fast-1
+RCode_ClaudeCode/claude-haiku-4-5
+RCode_ClaudeCode/claude-opus-4-5
+RCode_ClaudeCode/claude-opus-4-6
+RCode_ClaudeCode/claude-sonnet-4-5
+RCode_Google/gemini-3-flash-preview
+RCode_Google/gemini-3-pro-preview
+RCode_OpenAI/gpt-5.1-codex-max
+RCode_OpenAI/gpt-5.2
+RCode_OpenAI/gpt-5.2-codex
+RCode_OpenAI/gpt-5.3-codex
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=D4 STATUS=PASS EXIT_CODE=0 ASSERTION=MCP_VISIBILITY_RECHECK_AFTER_CLEAR
+CMD=opencode mcp ls
+STDOUT<<EOF
+┌  MCP Servers
+│
+▲  No MCP servers configured
+│
+└  Add servers with: opencode mcp add
+EOF
+STDERR<<EOF
+[0m
+EOF
+

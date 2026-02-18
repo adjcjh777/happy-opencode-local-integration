@@ -1,0 +1,21 @@
+$ grep -n "Gate\|Rollback" .integration/profiles/feature-gates.md
+1:# Feature Gates for `opencode.omo-core.jsonc`
+5:## Gate mapping
+7:| Gate | Default (MVP) | Optional rollout | Rollback |
+13:## Gate details
+15:### Gate: `disabled_hooks`
+19:- Rollback: re-apply the baseline disabled list immediately.
+21:### Gate: `tmux.enabled`
+25:- Rollback: disable `tmux.enabled` and continue with non-tmux flow.
+27:### Gate: `experimental.plugin_load_timeout_ms`
+31:- Rollback: return to baseline `10000` and restart the session.
+33:## Rollback checklist
+
+$ grep -n "optional\|post-MVP\|advanced" .integration/profiles/feature-gates.md
+3:This profile keeps core-safe defaults enabled first, then exposes optional post-MVP advanced switches.
+9:| `disabled_hooks` | `directory-agents-injector`, `agent-usage-reminder` disabled | post-MVP, remove only validated hook blocks | Restore baseline `disabled_hooks` list |
+10:| `tmux.enabled` | `false` | optional post-MVP advanced only after tmux prerequisites pass | Set `tmux.enabled` back to `false` |
+11:| `experimental.plugin_load_timeout_ms` | `10000` | advanced tuning only when plugin startup repeatedly times out | Reset timeout to `10000` |
+24:- Enable only in optional post-MVP advanced mode when running inside tmux and using `opencode --port`.
+30:- Use advanced increases in small steps (`+2000ms`) only when required.
+

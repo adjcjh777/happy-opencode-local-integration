@@ -1,0 +1,33 @@
+Task: 5
+Topic: Gate-to-artifact mapping
+
+Gate: Phase 0
+- happy path: task-5-phase-0-happy-path.txt
+- failure path: task-5-phase-0-failure-path.txt
+- required classes: command, observability, decision
+
+Gate: Phase 1
+- happy path: task-5-phase-1-happy-path.txt
+- failure path: task-5-phase-1-failure-path.txt
+- required classes: command, observability, decision
+
+Gate: Phase 2
+- happy path: task-5-phase-2-happy-path.txt
+- failure path: task-5-phase-2-failure-path.txt
+- required classes: command, observability, decision
+
+Gate: Go/No-Go
+- happy path: task-5-go-no-go-happy-path.txt
+- failure path: task-5-go-no-go-failure-path.txt
+- required classes: command, observability, decision
+
+Enforcement:
+- Every gate must provide both happy path and failure path evidence.
+- File names outside deterministic format are invalid.
+
+Verification-Commands:
+$ grep -n "Phase 0\|Phase 1\|Phase 2\|Go/No-Go" .integration/evidence/checklist.md
+11:## Phase 0
+21:## Phase 1
+31:## Phase 2
+41:## Go/No-Go

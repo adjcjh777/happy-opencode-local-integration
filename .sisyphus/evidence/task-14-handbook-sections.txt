@@ -1,0 +1,7 @@
+39:## Rollback
+43:- Rollback SLA target is documented as `<= 15 minutes` in rollback automation, with explicit terminal verification criteria.
+45:## ACP limitation
+51:## Fallback
+53:- Fallback 1: if `happy` is unavailable, use direct OpenCode ACP probes and record blocked status for happy-mediated steps.
+54:- Fallback 2: if MCP servers are not configured, keep core gate focused on command health and profile gate integrity; defer LSP/AST checks.
+55:- Fallback 3: if tmux prerequisites are not met, keep `tmux.enabled=false` and continue MVP path via non-tmux baseline flow.

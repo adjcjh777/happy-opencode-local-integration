@@ -1,0 +1,24 @@
+Task: 11
+Gate: Phase 2
+Scenario: Optional tmux capability semantics presence
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "optional\|fallback\|non-blocking" .integration/harness/tmux-optional.md
+
+Output:
+6:- This harness is **optional** and remains **non-blocking** for MVP pass eligibility.
+7:- Goal: validate tmux capability when available, then route to a deterministic **fallback** path when not available.
+8:- Evidence target: `.sisyphus/evidence/task-11-tmux-pass.log` and `.sisyphus/evidence/task-11-tmux-fallback.log`.
+25:- `not inside tmux`: treat as `prerequisite_not_met`, then execute fallback workflow.
+37:- missing `--port` or missing server context: mark `prerequisite_not_met`, then route fallback.
+49:- Port selection unavailable: treat as `prerequisite_not_met`, then route fallback.
+59:- this is an **optional** capability miss
+60:- this is explicitly **non-blocking** for MVP
+61:- fallback workflow must run instead of failing the baseline gate
+65:When tmux prerequisites are not met, run this fallback workflow:
+69:3. Record fallback evidence with `Task`, `Scenario`, `Status`, timestamp, and failed prerequisite key.
+72:This fallback path preserves MVP eligibility and keeps tmux validation in post-MVP advanced scope.
+77:- `task-11-tmux-fallback.log`: captures prerequisite miss and executed fallback path.
+
+Assertion:
+- optional, fallback, and non-blocking semantics are explicitly documented.

@@ -1,0 +1,33 @@
+Task: 11
+Gate: Phase 2
+Scenario: Tmux prerequisite coverage with inside tmux and --port context
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "inside tmux\|--port\|prerequisite" .integration/harness/tmux-optional.md
+
+Output:
+12:### 1) Check whether session is inside tmux
+17:  echo "inside tmux"
+19:  echo "not inside tmux"
+24:- `inside tmux`: continue tmux capability checks.
+25:- `not inside tmux`: treat as `prerequisite_not_met`, then execute fallback workflow.
+27:### 2) Check server mode and `--port` context
+31:opencode --help | grep -- "--port"
+36:- `--port` present and server/port context visible: prerequisite satisfied for tmux-capable path.
+37:- missing `--port` or missing server context: mark `prerequisite_not_met`, then route fallback.
+44:echo "target --port ${PORT}"
+48:- Port selection recorded: prerequisite evidence complete.
+49:- Port selection unavailable: treat as `prerequisite_not_met`, then route fallback.
+53:`tmux-capable` when all prerequisites pass:
+54:- running inside tmux
+55:- server mode/`--port` context confirmed
+58:`tmux-not-capable` when any prerequisite fails:
+65:When tmux prerequisites are not met, run this fallback workflow:
+69:3. Record fallback evidence with `Task`, `Scenario`, `Status`, timestamp, and failed prerequisite key.
+76:- `task-11-tmux-pass.log`: captures successful prerequisite evaluation (inside tmux + `--port` context).
+77:- `task-11-tmux-fallback.log`: captures prerequisite miss and executed fallback path.
+
+Assertion:
+- inside tmux check is explicit.
+- --port context is explicit.
+- prerequisite decision points are explicit.

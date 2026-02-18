@@ -1,0 +1,97 @@
+TASK=F3
+SCENARIO=baseline-preflight
+CATEGORY=baseline
+STATUS=BLOCKED_MISSING_BINARY
+TIMESTAMP=2026-02-18T11:41:39.455885+00:00
+
+STEP=B1 STATUS=BLOCKED_MISSING_BINARY EXIT_CODE=1 ASSERTION=HAPPY_WHICH
+CMD=which happy
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=B2 STATUS=BLOCKED_MISSING_BINARY EXIT_CODE=127 ASSERTION=HAPPY_VERSION
+CMD=happy --version
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+bash: line 1: happy: command not found
+EOF
+
+STEP=B3 STATUS=PASS EXIT_CODE=0 ASSERTION=OPENCODE_PATH_VERSION
+CMD=which opencode && type -a opencode && opencode --version
+STDOUT<<EOF
+/root/.nvm/versions/node/v22.22.0/bin/opencode
+opencode is /root/.nvm/versions/node/v22.22.0/bin/opencode
+1.2.5
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=B4 STATUS=BLOCKED_MISSING_BINARY EXIT_CODE=127 ASSERTION=HAPPY_AUTH_STATUS
+CMD=happy auth status
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+bash: line 1: happy: command not found
+EOF
+
+STEP=B5 STATUS=PASS EXIT_CODE=0 ASSERTION=OPENCODE_MODELS
+CMD=opencode models
+STDOUT<<EOF
+opencode/big-pickle
+opencode/glm-5-free
+opencode/gpt-5-nano
+opencode/kimi-k2.5-free
+opencode/minimax-m2.5-free
+github-copilot/claude-haiku-4.5
+github-copilot/claude-opus-4.5
+github-copilot/claude-opus-4.6
+github-copilot/claude-opus-41
+github-copilot/claude-sonnet-4
+github-copilot/claude-sonnet-4.5
+github-copilot/claude-sonnet-4.6
+github-copilot/gemini-2.5-pro
+github-copilot/gemini-3-flash-preview
+github-copilot/gemini-3-pro-preview
+github-copilot/gpt-4.1
+github-copilot/gpt-4o
+github-copilot/gpt-5
+github-copilot/gpt-5-mini
+github-copilot/gpt-5.1
+github-copilot/gpt-5.1-codex
+github-copilot/gpt-5.1-codex-max
+github-copilot/gpt-5.1-codex-mini
+github-copilot/gpt-5.2
+github-copilot/gpt-5.2-codex
+github-copilot/grok-code-fast-1
+RCode_ClaudeCode/claude-haiku-4-5
+RCode_ClaudeCode/claude-opus-4-5
+RCode_ClaudeCode/claude-opus-4-6
+RCode_ClaudeCode/claude-sonnet-4-5
+RCode_Google/gemini-3-flash-preview
+RCode_Google/gemini-3-pro-preview
+RCode_OpenAI/gpt-5.1-codex-max
+RCode_OpenAI/gpt-5.2
+RCode_OpenAI/gpt-5.2-codex
+RCode_OpenAI/gpt-5.3-codex
+EOF
+STDERR<<EOF
+
+EOF
+
+STEP=B6 STATUS=BLOCKED_MISSING_BINARY EXIT_CODE=127 ASSERTION=HAPPY_ACP_VERBOSE
+CMD=timeout 20s happy acp opencode --verbose
+STDOUT<<EOF
+
+EOF
+STDERR<<EOF
+timeout: failed to run command ‘happy’: No such file or directory
+EOF
+

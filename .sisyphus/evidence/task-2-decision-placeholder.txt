@@ -1,0 +1,4 @@
+Command: grep -n "DECISION NEEDED" .integration/policy/auth-and-compliance.md
+63:grep -n "DECISION NEEDED" .integration/policy/auth-and-compliance.md
+71:## DECISION NEEDED
+73:DECISION NEEDED: Should organization policy allow a centralized provider service account for non-interactive CI runs, or require per-user OAuth with delegated scopes for all production-adjacent operations?

@@ -1,0 +1,22 @@
+Task: 12
+Gate: Phase 2
+Scenario: Triage flow routes plugin timeout to terminal rollback + verification branch
+Status: pass
+Timestamp: 2026-02-18
+Command: grep -n "T-ROLLBACK-VERIFY\|Terminal Branch\|rollback \+ verification\|VERIFIED=<yes\|no>" .integration/runbooks/incident-triage.md
+
+Output:
+37:| R6 | no class conclusively verified in one pass | `unknown` | no branch reaches pass criteria after one deterministic attempt | `T-ROLLBACK-VERIFY` |
+59:3. If still failing, set `RESULT=rollback` and jump to `T-ROLLBACK-VERIFY`.
+80:4. If drift remains, set `RESULT=rollback` and jump to `T-ROLLBACK-VERIFY`.
+101:4. If timeout/partial state persists, set `RESULT=rollback` and jump to `T-ROLLBACK-VERIFY`.
+122:4. If ACP transport remains unhealthy, set `RESULT=rollback` and jump to `T-ROLLBACK-VERIFY`.
+141:3. If runtime still fails, set `RESULT=rollback` and jump to `T-ROLLBACK-VERIFY`.
+143:## Terminal Branch: T-ROLLBACK-VERIFY
+152:STEP=T-ROLLBACK-VERIFY RESULT=rollback VERIFIED=<yes|no>
+167:5. Mandatory terminal action: `T-ROLLBACK-VERIFY` (rollback plus verification commands).
+169:This guarantees triage ends with explicit rollback + verification, not ambiguous operator judgment.
+
+Assertion:
+- Simulated plugin-timeout branch (`R3` -> `B-PLUGIN`) has deterministic fallback to `T-ROLLBACK-VERIFY`.
+- Terminal branch explicitly requires rollback completion plus verification (`VERIFIED=yes`) before incident closure.

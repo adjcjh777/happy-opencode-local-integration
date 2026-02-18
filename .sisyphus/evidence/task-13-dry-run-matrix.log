@@ -1,0 +1,198 @@
+Task: 13
+Scenario: full-staged-dry-run-matrix
+Started: 2026-02-18T16:22:33+08:00
+
+[Gate Sequence]
+1) baseline
+2) plugin-core
+3) optional-advanced
+
+[One-Wave-One-Change]
+WAVE=baseline CHANGE=activate-only-baseline-check-scope
+
+=== GATE_BASELINE_PRECHECK_HAPPY ===
+COMMAND: bash -lc which happy && happy --version
+EXIT_CODE: 1
+
+=== GATE_BASELINE_PRECHECK_OPENCODE ===
+COMMAND: bash -lc which opencode && type -a opencode && opencode --version
+/root/.nvm/versions/node/v22.22.0/bin/opencode
+opencode is /root/.nvm/versions/node/v22.22.0/bin/opencode
+1.2.5
+EXIT_CODE: 0
+
+=== GATE_BASELINE_AUTH_STATUS ===
+COMMAND: bash -lc happy auth status
+bash: line 1: happy: command not found
+EXIT_CODE: 127
+
+=== GATE_BASELINE_MODELS ===
+COMMAND: bash -lc opencode models
+opencode/big-pickle
+opencode/glm-5-free
+opencode/gpt-5-nano
+opencode/kimi-k2.5-free
+opencode/minimax-m2.5-free
+github-copilot/claude-haiku-4.5
+github-copilot/claude-opus-4.5
+github-copilot/claude-opus-4.6
+github-copilot/claude-opus-41
+github-copilot/claude-sonnet-4
+github-copilot/claude-sonnet-4.5
+github-copilot/claude-sonnet-4.6
+github-copilot/gemini-2.5-pro
+github-copilot/gemini-3-flash-preview
+github-copilot/gemini-3-pro-preview
+github-copilot/gpt-4.1
+github-copilot/gpt-4o
+github-copilot/gpt-5
+github-copilot/gpt-5-mini
+github-copilot/gpt-5.1
+github-copilot/gpt-5.1-codex
+github-copilot/gpt-5.1-codex-max
+github-copilot/gpt-5.1-codex-mini
+github-copilot/gpt-5.2
+github-copilot/gpt-5.2-codex
+github-copilot/grok-code-fast-1
+RCode_ClaudeCode/claude-haiku-4-5
+RCode_ClaudeCode/claude-opus-4-5
+RCode_ClaudeCode/claude-opus-4-6
+RCode_ClaudeCode/claude-sonnet-4-5
+RCode_Google/gemini-3-flash-preview
+RCode_Google/gemini-3-pro-preview
+RCode_OpenAI/gpt-5.1-codex-max
+RCode_OpenAI/gpt-5.2
+RCode_OpenAI/gpt-5.2-codex
+RCode_OpenAI/gpt-5.3-codex
+EXIT_CODE: 0
+
+=== GATE_BASELINE_STARTUP ===
+COMMAND: bash -lc timeout 10s happy acp opencode --verbose
+timeout: failed to run command ‘happy’: No such file or directory
+EXIT_CODE: 127
+
+[One-Wave-One-Change]
+WAVE=plugin-core CHANGE=execute-plugin-core-capability-probes-only
+
+=== GATE_PLUGIN_CORE_C1_AGENT_HELP ===
+COMMAND: bash -lc opencode agent --help
+opencode agent
+
+manage agents
+
+Commands:
+  opencode agent create  create a new agent
+  opencode agent list    list all available agents
+
+Options:
+  -h, --help        show help                                                              [boolean]
+  -v, --version     show version number                                                    [boolean]
+      --print-logs  print logs to stderr                                                   [boolean]
+      --log-level   log level                   [string] [choices: "DEBUG", "INFO", "WARN", "ERROR"]
+EXIT_CODE: 0
+
+=== GATE_PLUGIN_CORE_C2_GATE_KEYS ===
+COMMAND: bash -lc grep -n 'disabled_hooks\|tmux\|plugin_load_timeout_ms' .integration/profiles/opencode.omo-core.jsonc
+16:      "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+17:      "tmux": {
+21:        "plugin_load_timeout_ms": 10000
+25:      "tmux": {
+27:        "require_inside_tmux": true,
+30:      "disabled_hooks": ["directory-agents-injector"]
+EXIT_CODE: 0
+
+=== GATE_PLUGIN_CORE_C3_MCP_LIST ===
+COMMAND: bash -lc opencode mcp ls
+[0m
+[90m┌[39m  MCP Servers
+[90m│[39m
+[33m▲[39m  No MCP servers configured
+[90m│[39m
+[90m└[39m  Add servers with: opencode mcp add
+
+EXIT_CODE: 0
+
+=== GATE_PLUGIN_CORE_C4_LSP_AST_VISIBILITY ===
+COMMAND: bash -lc opencode mcp ls
+[0m
+[90m┌[39m  MCP Servers
+[90m│[39m
+[33m▲[39m  No MCP servers configured
+[90m│[39m
+[90m└[39m  Add servers with: opencode mcp add
+
+EXIT_CODE: 0
+
+[One-Wave-One-Change]
+WAVE=optional-advanced CHANGE=execute-tmux-optional-prerequisite-probes-only
+
+=== GATE_OPTIONAL_ADV_A1_INSIDE_TMUX ===
+COMMAND: bash -lc if [ -n "$TMUX" ]; then echo inside-tmux; else echo not-inside-tmux; fi
+not-inside-tmux
+EXIT_CODE: 0
+
+=== GATE_OPTIONAL_ADV_A2_PORT_CONTEXT ===
+COMMAND: bash -lc opencode --help
+
+[0m▄[0m
+[38;5;m█[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m█[0m [38;5;m█[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m█[0m [38;5;m█[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m█[0m [38;5;m█[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m▄[0m [0m█[0m[0m▀[0m[0m▀[0m[0m▀[0m [0m█[0m[0m▀[0m[0m▀[0m[0m█[0m [0m█[0m[0m▀[0m[0m▀[0m[0m█[0m [0m█[0m[0m▀[0m[0m▀[0m[0m█[0m
+[38;5;m█[0m[48;5;235m [0m[48;5;235m [0m[38;5;m█[0m [38;5;m█[0m[48;5;235m [0m[48;5;235m [0m[38;5;m█[0m [38;5;m█[0m[38;5;m[48;5;235m▀[0m[38;5;m[48;5;235m▀[0m[38;5;m[48;5;235m▀[0m [38;5;m█[0m[48;5;235m [0m[48;5;235m [0m[38;5;m█[0m [0m█[0m[48;5;238m [0m[48;5;238m [0m[48;5;238m [0m [0m█[0m[48;5;238m [0m[48;5;238m [0m[0m█[0m [0m█[0m[48;5;238m [0m[48;5;238m [0m[0m█[0m [0m█[0m[0m[48;5;238m▀[0m[0m[48;5;238m▀[0m[0m[48;5;238m▀[0m
+[38;5;m▀[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m▀[0m [38;5;m█[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m▀[0m [38;5;m▀[0m[38;5;m▀[0m[38;5;m▀[0m[38;5;m▀[0m [38;5;m▀[0m[38;5;235m▀[0m[38;5;235m▀[0m[38;5;m▀[0m [0m▀[0m[0m▀[0m[0m▀[0m[0m▀[0m [0m▀[0m[0m▀[0m[0m▀[0m[0m▀[0m [0m▀[0m[0m▀[0m[0m▀[0m[0m▀[0m [0m▀[0m[0m▀[0m[0m▀[0m[0m▀[0m
+
+Commands:
+  opencode completion          generate shell completion script
+  opencode acp                 start ACP (Agent Client Protocol) server
+  opencode mcp                 manage MCP (Model Context Protocol) servers
+  opencode [project]           start opencode tui                                          [default]
+  opencode attach <url>        attach to a running opencode server
+  opencode run [message..]     run opencode with a message
+  opencode debug               debugging and troubleshooting tools
+  opencode auth                manage credentials
+  opencode agent               manage agents
+  opencode upgrade [target]    upgrade opencode to the latest or a specific version
+  opencode uninstall           uninstall opencode and remove all related files
+  opencode serve               starts a headless opencode server
+  opencode web                 start opencode server and open web interface
+  opencode models [provider]   list all available models
+  opencode stats               show token usage and cost statistics
+  opencode export [sessionID]  export session data as JSON
+  opencode import <file>       import session data from JSON file or URL
+  opencode github              manage GitHub agent
+  opencode pr <number>         fetch and checkout a GitHub PR branch, then run opencode
+  opencode session             manage sessions
+  opencode db                  database tools
+
+Positionals:
+  project  path to start opencode in                                                        [string]
+
+Options:
+  -h, --help         show help                                                             [boolean]
+  -v, --version      show version number                                                   [boolean]
+      --print-logs   print logs to stderr                                                  [boolean]
+      --log-level    log level                  [string] [choices: "DEBUG", "INFO", "WARN", "ERROR"]
+      --port         port to listen on                                         [number] [default: 0]
+      --hostname     hostname to listen on                           [string] [default: "127.0.0.1"]
+      --mdns         enable mDNS service discovery (defaults hostname to 0.0.0.0)
+                                                                          [boolean] [default: false]
+      --mdns-domain  custom domain name for mDNS service (default: opencode.local)
+                                                                [string] [default: "opencode.local"]
+      --cors         additional domains to allow for CORS                      [array] [default: []]
+  -m, --model        model to use in the format of provider/model                           [string]
+  -c, --continue     continue the last session                                             [boolean]
+  -s, --session      session id to continue                                                 [string]
+      --fork         fork the session when continuing (use with --continue or --session)   [boolean]
+      --prompt       prompt to use                                                          [string]
+      --agent        agent to use                                                           [string]
+EXIT_CODE: 0
+
+=== GATE_OPTIONAL_ADV_A3_HAPPY_PORT_HELP ===
+COMMAND: bash -lc happy acp opencode --help
+bash: line 1: happy: command not found
+EXIT_CODE: 127
+
+=== GATE_OPTIONAL_ADV_A4_TARGET_PORT ===
+COMMAND: bash -lc PORT=13127; echo target --port $PORT
+target --port 13127
+EXIT_CODE: 0
+
+Completed: 2026-02-18T16:22:40+08:00
