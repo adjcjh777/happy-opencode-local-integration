@@ -1,0 +1,9 @@
+{
+  "disabled_hooks": ["directory-agents-injector", "agent-usage-reminder"],
+  "tmux": {
+    "enabled": false
+  },
+  "experimental": {
+    "plugin_load_timeout_ms": 10000
+  }
+}
